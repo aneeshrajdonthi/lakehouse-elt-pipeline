@@ -1,0 +1,14 @@
+# Single-container Airflow (standalone mode: webserver + scheduler + SQLite metadata DB).
+# Good for a laptop demo; a production setup would use Postgres and the Celery or K8s executor.
+services:
+  airflow:
+    build: .
+    command: standalone
+    ports:
+      - "8080:8080"
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/project/dags
+      LAKE_ROOT: /opt/project/data
+    volumes:
+      - ./:/opt/project

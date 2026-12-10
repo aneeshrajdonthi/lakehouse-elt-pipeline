@@ -1,0 +1,64 @@
+version: 2
+models:
+  - name: fct_flights
+    description: One row per scheduled flight departing NYC in 2013 (grain = flight_id).
+    columns:
+      - name: flight_id
+        tests: [unique, not_null]
+      - name: date_key
+        tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_date'), field: date_key}
+      - name: carrier_key
+        tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_carrier'), field: carrier_key}
+      - name: origin_airport_key
+        tests:
+          - relationships:
+              arguments: {to: ref('dim_airport'), field: airport_key}
+      - name: dest_airport_key
+        tests:
+          - relationships:
+              arguments: {to: ref('dim_airport'), field: airport_key}
+      - name: plane_key
+        tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_plane'), field: plane_key}
+      - name: distance
+        tests:
+          - accepted_range:
+              arguments: {min_value: 1, max_value: 5000}
+      - name: air_time
+        tests:
+          - accepted_range:
+              arguments: {min_value: 1, max_value: 720}
+      - name: dep_delay
+        tests:
+          - accepted_range:
+              arguments: {min_value: -120, max_value: 1440}
+  - name: dim_carrier
+    columns:
+      - name: carrier_key
+        tests: [unique, not_null]
+  - name: dim_airport
+    columns:
+      - name: airport_key
+        tests: [unique, not_null]
+  - name: dim_plane
+    columns:
+      - name: plane_key
+        tests: [unique, not_null]
+  - name: dim_date
+    columns:
+      - name: date_key
+        tests: [unique, not_null]
+  - name: mart_carrier_monthly_performance
+    columns:
+      - name: on_time_arrival_pct
+        tests:
+          - accepted_range:
+              arguments: {min_value: 0, max_value: 100}

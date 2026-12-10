@@ -1,0 +1,8 @@
+pyspark==3.5.3
+dbt-duckdb==1.11.1
+duckdb>=1.1
+pandas>=2.0
+pyarrow>=15
+nycflights13==0.0.3
+pytest>=8
+setuptools<81  # nycflights13 imports pkg_resources

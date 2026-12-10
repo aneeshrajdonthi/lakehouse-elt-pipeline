@@ -1,0 +1,17 @@
+version: 2
+models:
+  - name: stg_flights
+    description: Cleaned flights from the silver layer.
+    columns:
+      - name: flight_id
+        tests: [unique, not_null]
+      - name: origin
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['EWR', 'JFK', 'LGA']
+  - name: stg_weather
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [origin, year, month, day, hour]
